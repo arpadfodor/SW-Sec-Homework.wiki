@@ -141,6 +141,12 @@ Az adatelérési rétegben találhatók a Repository komponensek, melyek feladat
 
 ![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Server.png)
 
+## Használt technológiák
+
+* Adatbázis: Microsoft SQL Szerver
+* Szerver: .NET Core
+* Kliens: HTML, JavaScript
+
 ## A támadási felület csökkentése
 
 A tárolt adatok jellegéből adódóan, illetve a támadási felület csökkentésének érdekében szigorú szerepalapú engedélykezelés van a rendszerben. A meghatározott szerepkörökkel rendelkező felhasználók különféle műveletek végrehajtására jogosultak. Alapesetben ezen rendszer biztosítja, hogy az API-t a klienseken kívülről ne lehessen használni, illetve, hogy az adminisztrátorok a felhasználói viselkedés függvényében hangolhassák az egyes engedélyeket.
