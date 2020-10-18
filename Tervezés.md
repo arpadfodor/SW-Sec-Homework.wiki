@@ -250,18 +250,21 @@ A parser tesztelésére két, a tárgy gyakorlata során megismert eszközt fogu
 * Valgrind
 
 **Automatizált tesztelés**
+
 Automatizált hibakeresésre az alábbi eszközöket tervezzük használni: 
 * OWASP ZAP 
 * Skipfish 
 * Nikto 
 
 **Forráskód elemzés**
+
 A forráskódok elemzéséhez a következő eszközöket fogjuk alkalmazni: 
 * Manuális kódvizsgálat a csapattagok által 
 * FxCop 
 * SonarQube 
 
 **Hálózati vizsgálat (opcionális)**
+
 Ha valamilyen okból szükségünk lenne kérések vagy a végpontok vizsgálatára, abban az esetben azt két eszköz segítségével kívánjuk végeni: 
 * Burp Suite 
 * Postman 
