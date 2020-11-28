@@ -2,7 +2,7 @@
 * [Home](https://github.com/arpadfodor/SW-Sec-Homework/wiki)
 * [Munkamegosztás](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Munkamegoszt%C3%A1s)
 # Tervezés
-* [Áttekintés](https://github.com/arpadfodor/SW-Sec-Homework/wiki/%C3%81ttekint%C3%A9s)
+* [Áttekintés](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Tervez%C3%A9s-%C3%A1ttekint%C3%A9s)
 * [Követelmények](https://github.com/arpadfodor/SW-Sec-Homework/wiki/K%C3%B6vetelm%C3%A9nyek)
   * [Funkcionális követelmények](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Funkcion%C3%A1lis-k%C3%B6vetelm%C3%A9nyek)
   * [Biztonsági követelmények](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Biztons%C3%A1gi-k%C3%B6vetelm%C3%A9nyek-%C3%A9s-c%C3%A9lok)
