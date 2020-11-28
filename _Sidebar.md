@@ -4,6 +4,8 @@
 # Dokumentáció
 * [Áttekintés](https://github.com/arpadfodor/SW-Sec-Homework/wiki/%C3%81ttekint%C3%A9s)
 * [Követelmények](https://github.com/arpadfodor/SW-Sec-Homework/wiki/K%C3%B6vetelm%C3%A9nyek)
+  * [Funkcionális követelmények](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Funkcion%C3%A1lis-k%C3%B6vetelm%C3%A9nyek)
+  * [Biztonsági követelmények és célok](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Biztons%C3%A1gi-k%C3%B6vetelm%C3%A9nyek-%C3%A9s-c%C3%A9lok)
 * [Threat Assessment](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Threat-Assessment)
 * [Use case-ek](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Use-case-ek)
 * Architektúra
