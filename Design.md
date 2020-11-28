@@ -54,23 +54,3 @@ ADMINISTRATOR, API_REGISTER, SELF_MODIFY, API_GET és API_SEND engedélyek vanna
 * A SELF_MODIFY engedélyre azért van szükség, hogy a letiltott felhasználók ne tudjanak ugyanazon email címmel fiókot törölni, majd újra regisztrálni a rendszerbe. Ha valakitől megvonjuk ezt a jogot, az a felhasználó nem tudja törölni magát.
 * Az ADMINISTRATOR felhasználó bármikor módosíthatja a szervert és a felhasználók engedélyeit, valamint a feltöltött file-okat. Ha valaki viselkedése gyanús, az adminisztrátor visszavonhatja az engedélyeit, törölheti, vagy letilthatja azt. Az ADMINISZTRÁTOR új felhasználót is regisztrálhat tetszőleges engedélyekkel.
 * A kliensalkalmazás alapértelmezett felhasználója csak API_REGISTER szerepkörrel rendelkezik. Ez lehetővé teszi az újonnan érkezők számára új fiókjuk regisztrálását. Ha valaki bejelentkezés nélkül megpróbálja használni a rendszert, valójában ezt a felhasználót használja. Ez az API_REGISTER szerepkör megakadályozza, hogy a webalkalmazáson kívülről bárki regisztráljon (illetéktelenek használják az API-t). Az alapértelmezett felhasználó új felhasználót hozhat létre csak SELF_MODIFY, API_GET és API_SEND engedélyekkel.
-
-## Szekvencia diagrammok
-
-Az alábbi szekvencia diagrammok szemléltetik az egyes objektumok/almodulok közti interakciókat a legfontosabb use case-ek esetén időrendben.
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence1.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence2.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence3.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence4.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence5.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence6.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence7.png)
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Sequence8.png)
