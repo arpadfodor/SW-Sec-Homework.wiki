@@ -1,0 +1,1 @@
+Az alábbi oldalak az 1. fázis beadandó anyagait tartalmazzák. Az SDL folyamat requirements és design fázisaihoz tartozó dokumentumok, valamint a tesztelési tervet az alábbi Wiki oldalakon találhatóak.
