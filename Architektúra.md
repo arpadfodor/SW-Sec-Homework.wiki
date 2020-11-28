@@ -1,3 +1,0 @@
-A rendszert kliens-szerver architektúra alapján tervezzük megvalósítani. A kliensek böngésző alapú webalkalmazások, a szerver pedig egy REST API-t biztosít ezek számára. A feltöltött CAFF állományok a szerveren tárolódnak, a kliensek ide tudnak feltölteni új dolgokat, vagy megnézni az eddigieket. A kommunikáció HTTPS protokollon keresztül történik, a felhasználók azonosítása pedig HTTP Basic autentikációval történik. Az alábbi ábrán látható a kliens-szerver architektúra egyszerűsített ábrája. A kliens egy vékonykliens alkalmazás, míg a szerver háromrétegű architektúra alapján épül fel.
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Architektura.png)
