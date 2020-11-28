@@ -16,4 +16,4 @@
 * Tesztelés
   * [Tesztelési terv](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Tesztel%C3%A9si-terv)
   * Végrehajtás
-* A rendszer kipróbálása
+* Beüzemelés
