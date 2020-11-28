@@ -8,6 +8,6 @@
 * [Tesztelési terv](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Tesztel%C3%A9si-terv)
 # Dokumentáció
 * Áttekintés
-* Kliens
-* Szerver
-* Parser
+* [Kliens](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Kliens)
+* [Szerver](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Szerver)
+* [Parser](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Parser)
