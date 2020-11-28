@@ -6,4 +6,6 @@ A szervert az ASP.NET keretrendszerben implementáltuk C# nyelven. A backend lok
 
 # Együttműködés a natív komponenssel
 
-# Biztonsági aspektusok
+# Biztonsági megfontolások
+
+# Tesztelés
