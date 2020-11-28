@@ -1,5 +1,3 @@
-# Követelmények
-
 Az alábbi fejezet bemutatja az SDL requirements fázisa során elvégzett lépéseket.
 
 ## Funkcionális követelmények
