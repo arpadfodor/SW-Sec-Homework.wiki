@@ -1,5 +1,3 @@
-# Tesztelési terv
-
 ## Tesztelés céljai
 
 A különböző, általunk elkészített komponensek tesztelése. Így a parser, a szerver és a webes felület tesztelését is elvégezzük.
