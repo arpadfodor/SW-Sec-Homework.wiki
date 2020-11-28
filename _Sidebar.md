@@ -12,7 +12,9 @@
   * [Szerver](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Szerver)
 * [Use case-ek](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Use-case-ek)
 * [A támadási felület csökkentése](https://github.com/arpadfodor/SW-Sec-Homework/wiki/A-t%C3%A1mad%C3%A1si-fel%C3%BClet-cs%C3%B6kkent%C3%A9se)
-* Tesztelés
-  * [Tesztelési terv](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Tesztel%C3%A9si-terv)
-  * Végrehajtás
-* Beüzemelés
+* [Tesztelési terv](https://github.com/arpadfodor/SW-Sec-Homework/wiki/Tesztel%C3%A9si-terv)
+# Dokumentáció
+* Áttekintés
+* Kliens
+* Szerver
+* Parser
