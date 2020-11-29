@@ -6,20 +6,72 @@ A szerver magasszintű architekturális felépítését az alábbi ábra szemlé
 ![high level class diagram](https://user-images.githubusercontent.com/37120889/100540755-a2c3c700-323f-11eb-8886-c04e149e96ed.png)
 1. ábra: A szerver magasszintű felépítése
 
-* A `Controller` osztályok kiajánlják az API végpontokat, és azokat függvényhívásokban kezelik. A `Controller` osztályok API végpont típus szerint lettek csoportokba sorolva (Admin, User, Caff, Comment). A `DTO` osztályok JSON-ból történő parse-olását is ezek végzik el, illetve válasz esetén a JSON szerializálás is itt történik.
-* A `DTO` a Data Transfer Object kifejezést rövidíti. Itt találhatóak azok az osztályok, amiket az API kommunikáció során használ a kliens és a szerver. Ezek tárolják a User adatokat (`UserDTO`), a Caff-ok metaadatait (`CaffDTO`), a raw Caff adatokat (`FormModel` struktúrába csomagolva), illetve a kommentek adatait (`CommentDTO`).
-* A `Services` szinten vannak az egyes üzleti logikai komponensek. A `Controllerek` a hozzájuk tartozó megfelelő `Service`-be hívnak tovább. Itt történnek az egyes `DTO` osztályok transzformációi az adatbázisban tárolt Entities kapcsolódó adatosztályaira, valamint az adatbázis írási- és olvasási műveletek.
-* Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisban eltárolásra kerülnek. Ezek általában a `DTO`-hoz kapcsolódó osztályukhoz képest több mezővel rendelkeznek, amik olyan belső, a szerver működése szempontjából fontos adatok (például generált adatbázis azonosítók, jelszavak), amik a kliensek számára rejtettek maradnak.
+## Controller
+A `Controller` osztályok kiajánlják az API végpontokat, és azokat függvényhívásokban kezelik. A `Controller` osztályok API végpont típus szerint lettek csoportokba sorolva (Admin, User, Caff, Comment). A `DTO` osztályok JSON-ból történő parse-olását is ezek végzik el, illetve válasz esetén a JSON szerializálás is itt történik.
+
+## DTO
+A `DTO` a Data Transfer Object kifejezést rövidíti. Itt találhatóak azok az osztályok, amiket az API kommunikáció során használ a kliens és a szerver. Ezek tárolják a User adatokat (`UserDTO`), a Caff-ok metaadatait (`CaffDTO`), a raw Caff adatokat (`FormModel` struktúrába csomagolva), illetve a kommentek adatait (`CommentDTO`).
+
+## Services
+A `Services` szinten vannak az egyes üzleti logikai komponensek. A `Controllerek` a hozzájuk tartozó megfelelő `Service`-be hívnak tovább. Itt történnek az egyes `DTO` osztályok transzformációi az adatbázisban tárolt Entities kapcsolódó adatosztályaira, valamint az adatbázis írási- és olvasási műveletek.
+
+## Entities
+Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisban eltárolásra kerülnek. Ezek általában a `DTO`-hoz kapcsolódó osztályukhoz képest több mezővel rendelkeznek, amik olyan belső, a szerver működése szempontjából fontos adatok (például generált adatbázis azonosító Id-k, jelszavak), amik a kliensek számára rejtettek maradnak. Ezek az osztályok szemléltetik az adatbázis relációs sémáját.
 
 # API
 ![DTOs](https://user-images.githubusercontent.com/37120889/100540702-27621580-323f-11eb-8b27-dc8596e6da3a.PNG)
 
+2. ábra: Az API adatmodelljei
+
+## Caff
+A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje).
+
+## Comment
+Egy Caff file-hoz több megjegyzés is fűzhető. Egy kommentet reprezentál egy `CommentDTO` osztály. Ezek az API-n keresztül külön érhetőek el. Tartozik hozzájuk azonosító, szöveg, timestamp, és a kommentelő azonosítója is.
+
+## User
+A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik.
+
+## Admin
+Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alábbi műveletek végezhetők el innen:
+
+### Felhasználó törlése
+
+_/Admin/{id}_
+
+HTTP Delete. User Id alapján törlése.
+
+### Felhasználó lekérése
+
+_/Admin/search_
+
+HTTP Post. User név alapján történő keresésére.
+
+### Összes felhasználó lekérése
+
+_/Admin/all_
+
+HTTP Get. Az összes felhasználó lekérése.
+
+### Felhasználói engedélyek módosítása
+
+_/Admin_
+
+HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
+
+## Form
+
+
 # Adatbázis
+A szerveralkalmazás egy MSSQL relációs adatbázist használ a perzisztens adattároláshoz. Ennek elérése Linq műveletek segítségével történik, illetve az ASP Identity API-n keresztül.
+
 ![entities](https://user-images.githubusercontent.com/37120889/100540708-35179b00-323f-11eb-84b0-3aea897258d9.PNG)
 
-A szerver MSSQL alapú adatbázist használ. Ennek elérése Linq műveletek segítségével történik, illetve az ASP Identity API-n keresztül.
+3. ábra: Az adatbázis relációs adatmodellje
 
-* A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhasználók adatait. Ezáltal olyan előre implementált AaaS (Authentication as a Service) megoldást használ, ami a felhasználói jelszavakat automatikusan titkosított formában tárolja.
+A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhasználók adatait. Ezáltal olyan előre implementált AaaS (Authentication as a Service) megoldásokat használ, ami például a felhasználói jelszavakat automatikusan titkosított formában tárolja.
+
+Fontos megjegyezni, hogy a szerveren lévő Caff file-ok nem az adatbázisban vannak tárolva. Azokat a szerver a saját filerendszerébe menti, és a kiszolgálás is onnan történik, mivel egy relációs adatbázis táblában a nagyméretű médiafile-ok rekord alapú tárolása nem hatékony.
 
 # Együttműködés a natív komponenssel
 ![cd-caff](https://user-images.githubusercontent.com/37120889/100540723-495b9800-323f-11eb-9212-861ea203228e.PNG)
@@ -46,10 +98,16 @@ ADMIN, és API felhasználó engedélyek vannak.
 
 A szerveralkalmazást többféle módon teszteltük. 
 
+## Swagger
+
 A fejlesztés korai fázisában a Swagger UI-t használtuk leginkább az API kérések indításához. Ezzel könnyedén tesztelhetőek a különböző API hívások és a rájuk adott válaszok, illetve ez egy jól átlátható interface leírást is biztosít. A Swagger segítségével a legtöbb kérést ki tudtunk próbálni.
+
 ![swagger-test](https://user-images.githubusercontent.com/37120889/100528095-2bf3e300-31d9-11eb-8b51-cfcef85cb6d0.PNG)
 
-* A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már alaposabb finomhangolás is lehetővé vált, így a be- és kijelentkezés funkciók is kipróbálhatók voltak vele. Ezt az eszközt leginkább a fejlesztés utolsó szakaszában használtuk.
+## Postman
+
+A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már alaposabb finomhangolás is lehetővé vált, így a be- és kijelentkezés funkciók is kipróbálhatók voltak vele. Ezt az eszközt leginkább a fejlesztés utolsó szakaszában használtuk.
+
 ![postman-test](https://user-images.githubusercontent.com/37120889/100528233-b0933100-31da-11eb-8db3-84470216b3a1.PNG)
 
 
