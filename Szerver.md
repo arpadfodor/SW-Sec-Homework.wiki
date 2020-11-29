@@ -179,7 +179,7 @@ A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már
 
 ## SonarQube
 
-A SonarQube statikus analízis eszköz segítségével kerestünk a szerveralkalmazásban code smelleket és lehetséges hibákat. Az analízis bug-ot nem talált, de 152 code smellt igen.
+A SonarQube statikus analízis eszköz segítségével kerestünk a szerveralkalmazásban code smelleket és lehetséges hibákat. Az analízis bug-ot nem talált, de 152 code smell-t igen.
 
 ![sonar-analysis](https://user-images.githubusercontent.com/37120889/100548758-d407bb80-326e-11eb-9ef8-c63b5c10045b.PNG)
 
@@ -199,4 +199,6 @@ Biztonsági szempontból vizsgálva az alkalmazást, a SonarQube nem talált az 
 8. ábra: biztonsági gócpont figyelmeztetés
 
 A teljes kódanalízis statisztikái az alábbi ábrán láthatók:
+
 ![stats](https://user-images.githubusercontent.com/37120889/100550171-5cd72500-3278-11eb-8eb6-65bdd369797a.PNG)
+9. ábra: analízis statisztikák
