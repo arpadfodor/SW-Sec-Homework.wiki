@@ -23,8 +23,58 @@ Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisb
 
 2. ábra: Az API adatmodelljei
 
+## Admin
+Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alábbi műveletek végezhetők el innen:
+
+### Felhasználó törlése
+* _/Admin/{id}_
+* HTTP Delete. User Id alapján törlése.
+
+### Felhasználó id alapján keresése
+* _/Admin/{id}_
+* HTTP Get. User Id alapján keresése.
+
+### Összes felhasználó lekérése
+* _/Admin/all_
+* HTTP Get. Az összes felhasználó lekérése.
+
+### Felhasználó keresése név alapján
+* _/Admin/search_
+* HTTP Post. User név alapján történő keresésére.
+
+### Felhasználói engedélyek módosítása
+* _/Admin_
+* HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
+
+## User
+A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik.
+
+### Felhasználó regisztráció
+* _/User/register_
+* HTTP Post. Új felhasználó regisztrálása, amit bárki engedélyek nélkül megtehet.
+
+### User bejelentkezés
+* _/User/login_
+* HTTP Post. Egy regisztrált felhasználó bejelentkezése a rendszerbe. Egy token válasz érkezik, ami a felhasználói session-t szemlélteti, és amivel a szerver a későbbiekben azonosít.
+
+### User kijelentkezés
+* _/User/logout_
+* HTTP Post. A felhasználói session lezárása, token érvénytelenítése.
+
+### User saját adatok lekérése
+* _/User_
+* HTTP Get. Egy User saját adatainak lekérdezése.
+
+### User saját frissítése
+* _/User_
+* HTTP Put. Egy User saját adatainak frissítése.
+
+### User saját jelszó megváltoztatása
+* _/User/editpassword_
+* HTTP Put. Egy User saját jelszavának frissítése.
+
 ## Caff
-A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje).
+Ez az endpoint felelős a Caff metaadatok és állományok kezeléséért. A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje). A `FormModel` adatosztály magát a Caff állományt csomagolja.
 
 ### Caff-ok lekérése
 * _/Caff/all_
@@ -64,34 +114,6 @@ Egy Caff file-hoz több megjegyzés is fűzhető. Egy kommentet reprezentál egy
 ### Komment törlése
 * _/Comment/{id}_
 * HTTP Delete. Egy komment Id alapján törlése. Csak adminisztrátor teheti ezt meg.
-
-## User
-A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik.
-
-## Admin
-Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alábbi műveletek végezhetők el innen:
-
-### Felhasználó törlése
-* _/Admin/{id}_
-* HTTP Delete. User Id alapján törlése.
-
-### Felhasználó id alapján keresése
-* _/Admin/{id}_
-* HTTP Get. User Id alapján keresése.
-
-### Összes felhasználó lekérése
-* _/Admin/all_
-* HTTP Get. Az összes felhasználó lekérése.
-
-### Felhasználó keresése név alapján
-* _/Admin/search_
-* HTTP Post. User név alapján történő keresésére.
-
-### Felhasználói engedélyek módosítása
-* _/Admin_
-* HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
-
-## Form
 
 
 # Adatbázis
