@@ -1,19 +1,10 @@
-### Pleesz Hanna (X %)
+### Pleesz Hanna (33 %)
 [@hpleesz](https://github.com/hpleesz)
-1. fázis:
-2. fázis:
-3. fázis:
 
 
-### Szalóky Ádám (Y %)
+### Szalóky Ádám (33 %)
 [@adamsza](https://github.com/adamsza)
-1. fázis:
-2. fázis:
-3. fázis:
 
 
-### Fodor Árpád (Z %)
+### Fodor Árpád (33 %)
 [@arpadfodor](https://github.com/arpadfodor)
-1. fázis:
-2. fázis:
-3. fázis:
