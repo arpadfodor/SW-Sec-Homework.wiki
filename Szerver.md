@@ -47,7 +47,7 @@ Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alá
 * HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
 
 ## User
-A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik.
+A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik. Az alábbi műveletek lehetségesek:
 
 ### Felhasználó regisztráció
 * _/User/register_
@@ -74,7 +74,7 @@ A User-ek API-n át történő regisztrálása, módosítása, stb. általában 
 * HTTP Put. Egy User saját jelszavának frissítése.
 
 ## Caff
-Ez az endpoint felelős a Caff metaadatok és állományok kezeléséért. A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje). A `FormModel` adatosztály magát a Caff állományt csomagolja.
+Ez az endpoint felelős a Caff metaadatok és állományok kezeléséért. A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje). A `FormModel` adatosztály magát a Caff állományt csomagolja. Az alábbi hívásokat teszi lehetővé az API:
 
 ### Caff-ok lekérése
 * _/Caff/all_
@@ -101,7 +101,7 @@ Ez az endpoint felelős a Caff metaadatok és állományok kezeléséért. A `Ca
 * HTTP Post. Egy új Caff állomány feltöltése a szerverre.
 
 ## Comment
-Egy Caff file-hoz több megjegyzés is fűzhető. Egy kommentet reprezentál egy `CommentDTO` osztály. Ezek az API-n keresztül külön érhetőek el. Tartozik hozzájuk azonosító, szöveg, timestamp, és a kommentelő azonosítója is.
+Egy Caff file-hoz több megjegyzés is fűzhető. Egy kommentet reprezentál egy `CommentDTO` osztály. Ezek az API-n keresztül külön érhetőek el. Tartozik hozzájuk azonosító, szöveg, timestamp, és a kommentelő azonosítója is. Az alábbi komment API pontok léteznek:
 
 ### Kommentek lekérése egy Caff file-hoz
 * _/Comment/all/{caffid}_
