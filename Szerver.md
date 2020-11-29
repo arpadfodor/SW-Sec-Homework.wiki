@@ -26,8 +26,44 @@ Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisb
 ## Caff
 A `CaffDTO` adatosztály a Caff metaadatait tartalmazza (azonosító, név, előnézeti kép, feltöltő azonosítója, feltöltés ideje).
 
+### Caff-ok lekérése
+* _/Caff/all_
+* HTTP Get. Az összes Caff metaadat lekérése.
+
+### Caff lekérése filenév alapján
+* _/Caff​/search_
+* HTTP Get. Egy Caff lekérése a file neve alapján.
+
+### Caff lekérése Id alapján
+* _/Caff/{id}_
+* HTTP Get. Egy Caff lekérése Id alapján.
+
+### Caff törlése az Id alapján
+* _/Caff/{id}_
+* HTTP Delete. Egy Caff törlése az Id-ja alapján. Ezt csak adminisztrátor teheti meg.
+
+### Caff letöltése az Id alapján
+* _/Caff/{id}/download_
+* HTTP Get. Egy Caff Id-hoz tartozó raw .CAFF kiterjesztés letöltése.
+
+### Caff feltöltése
+* _/Caff_
+* HTTP Post. Egy új Caff állomány feltöltése a szerverre.
+
 ## Comment
 Egy Caff file-hoz több megjegyzés is fűzhető. Egy kommentet reprezentál egy `CommentDTO` osztály. Ezek az API-n keresztül külön érhetőek el. Tartozik hozzájuk azonosító, szöveg, timestamp, és a kommentelő azonosítója is.
+
+### Kommentek lekérése egy Caff file-hoz
+* _/Comment/all/{caffid}_
+* HTTP Get. Az összes komment egy Caff Id-hoz.
+
+### Kommentelés
+* _/Comment/{caffid}_
+* HTTP Post. Caff file-hoz komment fűzése.
+
+### Komment törlése
+* _/Comment/{id}_
+* HTTP Delete. Egy komment Id alapján törlése. Csak adminisztrátor teheti ezt meg.
 
 ## User
 A User-ek API-n át történő regisztrálása, módosítása, stb. általában `UserDTO` példányokon keresztül történik.
@@ -36,34 +72,24 @@ A User-ek API-n át történő regisztrálása, módosítása, stb. általában 
 Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alábbi műveletek végezhetők el innen:
 
 ### Felhasználó törlése
-
-_/Admin/{id}_
-
-HTTP Delete. User Id alapján törlése.
+* _/Admin/{id}_
+* HTTP Delete. User Id alapján törlése.
 
 ### Felhasználó id alapján keresése
-
-_/Admin/{id}_
-
-HTTP Get. User Id alapján keresése.
+* _/Admin/{id}_
+* HTTP Get. User Id alapján keresése.
 
 ### Összes felhasználó lekérése
-
-_/Admin/all_
-
-HTTP Get. Az összes felhasználó lekérése.
+* _/Admin/all_
+* HTTP Get. Az összes felhasználó lekérése.
 
 ### Felhasználó keresése név alapján
-
-_/Admin/search_
-
-HTTP Post. User név alapján történő keresésére.
+* _/Admin/search_
+* HTTP Post. User név alapján történő keresésére.
 
 ### Felhasználói engedélyek módosítása
-
-_/Admin_
-
-HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
+* _/Admin_
+* HTTP Put. Egy felhasználó engedélyének módosításai (például deaktiválása).
 
 ## Form
 
