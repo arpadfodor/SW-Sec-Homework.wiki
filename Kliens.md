@@ -14,5 +14,3 @@ A sikeres bejelentkezést a szerver egy JWT token válasszal jelzi a front-end f
 Néhány funkció (például CAFF file-ok módosítása, felhasználó törlése) csak adminisztrátorok számára látható.
 
 A JWT token alapú azonosítás előnye, hogy a szerver így anélkül tudja authentikálni a felhasználót, hogy kérésenként a jelszó/felhasználónév a hálózaton átküldésre kerülne, illetve hogy hívásonként az adatbázisban tárolt sensitive adatok kiolvasására szükség lenne. Ezzel csökken a felhasználónév/jelszó kompromittálódásának lehetősége.
-
-# Tesztelés
