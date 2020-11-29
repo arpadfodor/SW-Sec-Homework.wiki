@@ -14,3 +14,13 @@ A sikeres bejelentkezést a szerver egy JWT token válasszal jelzi a front-end f
 Néhány funkció (például CAFF file-ok módosítása, felhasználó törlése) csak adminisztrátorok számára látható.
 
 A JWT token alapú azonosítás előnye, hogy a szerver így anélkül tudja authentikálni a felhasználót, hogy kérésenként a jelszó/felhasználónév a hálózaton átküldésre kerülne, illetve hogy hívásonként az adatbázisban tárolt sensitive adatok kiolvasására szükség lenne. Ezzel csökken a felhasználónév/jelszó kompromittálódásának lehetősége.
+
+# Tesztelés
+
+A kliens teszteléséhez az OWASP ZAP szoftverét használtuk, mely egy kényelmes felületet és automatikus tesztelést biztosít a rendszer publikus címén keresztül. A program 157208 kérést indított futása során.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap2.PNG)
+
+Ezek közben 5 figyelmeztetést adott, melyek közül egyik sem jelent jelentős veszélyt és a rendszer telepítésekor helyes beállításokkal elkerülhetőek a ZAP által jelzett támadások.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap1.PNG)
