@@ -233,6 +233,7 @@ A teljes kódanalízis statisztikái az alábbi ábrán láthatók:
 A kliensalkalmazás elkészítéséhez JavaScript alapú, böngészőben futó vékonykliens készült. Az front-end alapvető felépítése egy többrétegű architektúrát követ. Az API kommunikáció a szervernél már ismertetett JSON objektumokkal történik, az egyes kliensek azonosítása token alapú.
 
 ![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Client.png)
+
 11. ábra: a kliensalkalmazás felépítése
 
 ## API kommunikáció
