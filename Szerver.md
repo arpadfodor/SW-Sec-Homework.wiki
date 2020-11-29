@@ -128,8 +128,17 @@ A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhaszná
 Fontos megjegyezni, hogy a szerveren lévő Caff file-ok nem az adatbázisban vannak tárolva. Azokat a szerver a saját filerendszerébe menti, és a kiszolgálás is onnan történik, mivel egy relációs adatbázis táblában a nagyméretű médiafile-ok rekord alapú tárolása nem hatékony.
 
 # Együttműködés a natív komponenssel
+
+A natív parsert a `CaffService` osztály használja C# környezetből. Ez a Caff parser C nyelven készült el, amit DLL formájában lehetőség van az ASP.NET alkalmazásban importálni, majd használni. A C kód metódushívásához a Cdecl (C declaration) hívási konvenciót alkalmaztuk. A hívni kívánt C metódushoz deklarálni kell egy C# ekvivalens függvényt, amit el kell látni a szükséges meta információkkal (`[DllImport("caff_parser.dll", EntryPoint = "parse", CallingConvention = CallingConvention.Cdecl)]`), valamint az `extern` kulcsszóval (ez jelzi a fordítónak, hogy a metódus implementációja a managed környezeten kívül esik). 
+
+A parse függvény a Caff állomány elérési útját várja a bemenetén. Miután végzett, egy státuszkóddal tér vissza:
+* 0: A feldolgozás sikeres volt, az előnézeti kép generálva lett.
+* 2: A Caff állomány megnyitása sikertelen volt.
+* egyéb: A parse-olás közben hiba lépett fel.
+
 ![cd-caff](https://user-images.githubusercontent.com/37120889/100540723-495b9800-323f-11eb-9212-861ea203228e.PNG)
 
+4. ábra: A Caff Service, Interface és Controller metódus szignatúrái
 
 # Biztonsági megfontolások
 
@@ -150,7 +159,7 @@ ADMIN, és API felhasználó engedélyek vannak.
 
 # Tesztelés
 
-A szerveralkalmazást többféle módon teszteltük. 
+A szerveralkalmazást az alábbi eszközökkel és módokon teszteltük:
 
 ## Swagger
 
