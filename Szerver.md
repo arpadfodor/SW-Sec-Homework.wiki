@@ -1,7 +1,15 @@
 A szervert az ASP.NET keretrendszerben implementáltuk C# nyelven. A backend lokálisan kommunikál a külső DLL-ként behivatkozott C alapú parser-rel, ami el tudja végezni a CAFF formátumú file-ok átalakítását. Ez a komponens egy API-t ajánl a kliensek számára, melyen keresztül a felhasználókezelés és a file-okkal kapcsolatos műveletek (feltöltés, letöltés, kommentelés) zajlik.
 
 # Felépítés
-![high level class diagram](https://user-images.githubusercontent.com/37120889/100540688-0bf70a80-323f-11eb-80d6-df4c3dec81ed.png)
+A szerver magasszintű architekturális felépítését az alábbi ábra szemlélteti.
+
+![high level class diagram](https://user-images.githubusercontent.com/37120889/100540755-a2c3c700-323f-11eb-8886-c04e149e96ed.png)
+1. ábra: A szerver magasszintű felépítése
+
+* A `Controller` osztályok kiajánlják az API végpontokat, és azokat függvényhívásokban kezelik. A `Controller` osztályok API végpont típus szerint lettek csoportokba sorolva (Admin, User, Caff, Comment). A `DTO` osztályok JSON-ból történő parse-olását is ezek végzik el, illetve válasz esetén a JSON szerializálás is itt történik.
+* A `DTO` a Data Transfer Object kifejezést rövidíti. Itt találhatóak azok az osztályok, amiket az API kommunikáció során használ a kliens és a szerver. Ezek tárolják a User adatokat (`UserDTO`), a Caff-ok metaadatait (`CaffDTO`), a raw Caff adatokat (`FormModel` struktúrába csomagolva), illetve a kommentek adatait (`CommentDTO`).
+* A `Services` szinten vannak az egyes üzleti logikai komponensek. A `Controllerek` a hozzájuk tartozó megfelelő `Service`-be hívnak tovább. Itt történnek az egyes `DTO` osztályok transzformációi az adatbázisban tárolt Entities kapcsolódó adatosztályaira, valamint az adatbázis írási- és olvasási műveletek.
+* Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisban eltárolásra kerülnek. Ezek általában a `DTO`-hoz kapcsolódó osztályukhoz képest több mezővel rendelkeznek, amik olyan belső, a szerver működése szempontjából fontos adatok (például generált adatbázis azonosítók, jelszavak), amik a kliensek számára rejtettek maradnak.
 
 # API
 ![DTOs](https://user-images.githubusercontent.com/37120889/100540702-27621580-323f-11eb-8b27-dc8596e6da3a.PNG)
