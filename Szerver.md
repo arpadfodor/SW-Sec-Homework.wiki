@@ -167,10 +167,36 @@ A fejlesztés korai fázisában a Swagger UI-t használtuk leginkább az API ké
 
 ![swagger-test](https://user-images.githubusercontent.com/37120889/100528095-2bf3e300-31d9-11eb-8b51-cfcef85cb6d0.PNG)
 
+5. ábra: Swagger UI tesztelési folyamat
+
 ## Postman
 
 A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már alaposabb finomhangolás is lehetővé vált, így a be- és kijelentkezés funkciók is kipróbálhatók voltak vele. Ezt az eszközt leginkább a fejlesztés utolsó szakaszában használtuk.
 
 ![postman-test](https://user-images.githubusercontent.com/37120889/100528233-b0933100-31da-11eb-8db3-84470216b3a1.PNG)
 
+6. ábra: Postman tesztelési folyamat
 
+## SonarQube
+
+A SonarQube statikus analízis eszköz segítségével kerestünk a szerveralkalmazásban code smelleket és lehetséges hibákat. Az analízis bug-ot nem talált, de 152 code smellt igen.
+
+![sonar-analysis](https://user-images.githubusercontent.com/37120889/100548758-d407bb80-326e-11eb-9ef8-c63b5c10045b.PNG)
+
+7. ábra: kódanalízis összesítő eredménye
+
+Az elemzésből az alábbiak rajzolódtak ki:
+* Az összesen 1304 sor kódban 53 duplikált kódsort lett detektálva, ami 2 blokkra vezethető vissza a Controllers/CaffController file-ban. Ezek azon blokkok, melyek a Caff file-ok hibakezelését és az ezzel kapcsolatos loggolást végzik. Ezen blokkok a `GetAllCaff()` és `GetCaffSearch()` metódusokban vannak.
+* A 152 code smell eloszlása:
+  * 98 fontosabbnak vélt optimalizálási lehetőség. Ezek között leginkább olyan észrevételek szerepeltek, mint a nem használt `using`-ok eliminálása, valamint az egyes osztályszintű változók priváttá és `readonly`-vé konvertálása. Tipikus üzenet volt még, hogy sok helyen túl általános kivételek vannak elkapva, amit az analízis szerint jobban specializálhattunk volna.
+![smell1](https://user-images.githubusercontent.com/37120889/100549188-b5ef8a80-3271-11eb-9c26-b181e6efb12f.PNG)
+  * 53 kisebb javítási lehetőséget is feltárt az analízis. A legtöbb elem itt is a nem használt `using`-ok eliminálása volt. Bizonyos névkonvencionális javaslatok is előjöttek (például a CAFFDTO elnevezés helyett a Caffdto, ami a PascalCase elnevezési konvenciót hiányolta - ebben csupa nagybetűk nem ajánlottak).
+  * A legutolsó, információs kategóriába 1 elem került. Ez arra tett javaslatot, hogy az unmanaged függvény hívásakor a metaadatok megadásánál string marshalling alkalmazása megfontolandó lehet. A jelenlegi megoldásban alacsony biztonsági kockázatot lát a SonarQube, hogy "raw" stringként adjuk meg az assembly nevét és belépési pontját.
+![string-marshall](https://user-images.githubusercontent.com/37120889/100549640-5fd01680-3274-11eb-82b8-a28f9b258eb7.PNG)
+
+Biztonsági szempontból vizsgálva az alkalmazást, a SonarQube nem talált az [OWASP Top10](https://owasp.org/www-project-top-ten/) kategóriába tartozó sérülékenységet. A [SANS TOP 25 szoftverhiba](https://www.sans.org/top25-software-errors/) kategóriába eső sérülékenységre utaló jel sem lett feltárva. Egyetlen alacsony prioritású biztonsági jellegű figyelmeztetést kaptunk: ebben az analízis arra hívja fel a figyelmet, hogy a `UserServices` osztályban a `ClaimsIdentity()` példányosításakor a hozzáférés kontrollálása kényes pontja az alkalmazásnak, és a példányosításkor annyira szűkítsük a szükséges engedélyek körét, amennyire csak lehet. Máskülönben a [CVE-2018-12999](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-12999), [CVE-2018-10285](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-10285), [CVE-2017-7455](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-7455) sérülékenységek veszélye állhat fenn. Mivel a kérdéses metódusban (`Login`) a bejelentkező User számára biztosított engedélyek nem kívülről, hanem a szerver adatbázisából jönnek (User-hez rendelt engedélyek), így itt nem találtunk valódi veszélyforrást.
+![security-hotspot](https://user-images.githubusercontent.com/37120889/100550099-e0444680-3277-11eb-9372-fd702c97a40d.PNG)
+8. ábra: biztonsági gócpont figyelmeztetés
+
+A teljes kódanalízis statisztikái az alábbi ábrán láthatók:
+![stats](https://user-images.githubusercontent.com/37120889/100550171-5cd72500-3278-11eb-8eb6-65bdd369797a.PNG)
