@@ -138,7 +138,7 @@ A parse függvény a Caff állomány elérési útját várja a bemenetén. Miut
 
 ![cd-caff](https://user-images.githubusercontent.com/37120889/100540723-495b9800-323f-11eb-9212-861ea203228e.PNG)
 
-4. ábra: A Caff Service, Interface és Controller metódus szignatúrái
+4. ábra: A Caff Service, Interface és Controller metódusai
 
 # Biztonsági megfontolások
 
