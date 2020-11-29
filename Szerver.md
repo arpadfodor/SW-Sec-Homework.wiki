@@ -1,12 +1,21 @@
 A szervert az ASP.NET keretrendszerben implementáltuk C# nyelven. A backend lokálisan kommunikál a külső DLL-ként behivatkozott C alapú parser-rel, ami el tudja végezni a CAFF formátumú file-ok átalakítását. Ez a komponens egy API-t ajánl a kliensek számára, melyen keresztül a felhasználókezelés és a file-okkal kapcsolatos műveletek (feltöltés, letöltés, kommentelés) zajlik.
 
+# Felépítés
+![high level class diagram](https://user-images.githubusercontent.com/37120889/100540688-0bf70a80-323f-11eb-80d6-df4c3dec81ed.png)
+
 # API
+![DTOs](https://user-images.githubusercontent.com/37120889/100540702-27621580-323f-11eb-8b27-dc8596e6da3a.PNG)
 
 # Adatbázis
+![entities](https://user-images.githubusercontent.com/37120889/100540708-35179b00-323f-11eb-84b0-3aea897258d9.PNG)
+
+A szerver MSSQL alapú adatbázist használ. Ennek elérése Linq műveletek segítségével történik, illetve az ASP Identity API-n keresztül.
 
 * A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhasználók adatait. Ezáltal olyan előre implementált AaaS (Authentication as a Service) megoldást használ, ami a felhasználói jelszavakat automatikusan titkosított formában tárolja.
 
 # Együttműködés a natív komponenssel
+![cd-caff](https://user-images.githubusercontent.com/37120889/100540723-495b9800-323f-11eb-9212-861ea203228e.PNG)
+
 
 # Biztonsági megfontolások
 
@@ -15,6 +24,15 @@ Ezen támadás alapja, hogy egy illetéktelen felhasználó kéréseket küld a 
 
 ## SQL injection
 Az SQL injektálás veszélye általában akkor áll fenn, amikor a felhasználótól valamilyen olyan bemenetet vár a rendszer, ami egy SQL lekérdezésben ellenőrizetlen módon szerepelni fog. Például könnyedén lehet ártalmas kódot injektálni, ha bekérjük a user felhasználónevét/azonosítóját, de az helyette SQL-utasítást ad, ami megváltoztatja az eredeti lekérdezést (például `105; DROP TABLE Suppliers`). Mivel a szerver adateléréseihez nem írunk SQL utasításokat, hanem Linq-t (Language Integrated Query) használunk, ez a támadás nem lehetséges. Linq-ban ugyanis kódból függvényhívások és property-k segítségével gyárthatunk lekérdezéseket, amik viselkedése trükkös paraméternevekkel nem módosítható.
+
+## Szerepalapú engedélyek
+A tárolt adatok jellegéből adódóan szerepalapú engedélykezelés van a rendszerben. A meghatározott szerepkörrel rendelkező felhasználók különféle műveletek végrehajtására jogosultak. Alapesetben ezen rendszer biztosítja, hogy az API-t a klienseken kívülről ne lehessen használni, illetve, hogy az adminisztrátorok a felhasználói viselkedés függvényében hangolhassák az egyes engedélyeket.
+
+ADMIN, és API felhasználó engedélyek vannak.
+
+* Az API engedély lehetővé teszi egy engedélyezett fiók számára a letöltéseket, új file-ok feltöltését, kommentek hozzáadását.
+* Az ADMINISTRATOR felhasználó bármikor módosíthatja a szervert és a felhasználók engedélyeit, valamint a feltöltött file-okat. Ha valaki viselkedése gyanús, az adminisztrátor visszavonhatja az engedélyeit, törölheti, vagy letilthatja azt. Az ADMINISZTRÁTOR új felhasználót is regisztrálhat tetszőleges engedélyekkel.
+* A kliensalkalmazás alapértelmezett felhasználója csak API szerepkörrel rendelkezik. Ez lehetővé teszi az újonnan érkezők számára új fiókjuk regisztrálását. Új felhasználó regisztrálásakor csak API engedélyű usert tud létrehozni.
 
 # Tesztelés
 
