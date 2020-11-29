@@ -7,20 +7,22 @@ A parser a bemenetén egy inputot vár, mely a parsolni kívánt fájl elérési
 Teszteléshez az ajánlott american fuzzy lop és valgrind eszközt is használtuk.
 ## American fuzzy lop
 A tesztelés virtuális gépen történt ezért néhány ponton a nagyméretű caff fájlok miatt lassan futott az afl, ennek kompenzálásaképpen hosszabb futtatást engedélyeztünk a programnak. Bemenetként teszteltük továbbá az afl által alapból biztosított test-cases mappával is a programot.
+
+AFL 35 perc futás után bemenetén a három teszt caff file-lal:
+
 ![AFL 35 perc futás után bemenetén a három teszt caff file-lal](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/afl.PNG)
-AFL 35 perc futás után bemenetén a három teszt caff file-lal
  
 ## Valgrind
 Valgrind-ot az AFL által fordított állományon futtattuk. Eredményként feltárva, hogyha egy formailag helyes caff file érkezik a bemeneten, akkor gond nélküli a program futása, viszont ha formailag hibás caff file érkezik, akkor memória szivárgás történik. Ebből egy arra következtettünk, hogy ha parsolási hibát észlelünk, akkor valószínűleg a egy file stream nem kerül lezárásra.
 
+1.caff fájl futtatási eredménye:
+
 ![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/valgrind1.PNG)
 
-1.caff fájl futtatási eredménye
+2.caff fájl futtatási eredménye:
 
 ![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/valgrind2.PNG)
 
-2.caff fájl futtatási eredménye
+3.caff file futtatási eredménye:
 
 ![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/valgrind3.PNG)
-
-3.caff file futtatási eredménye
