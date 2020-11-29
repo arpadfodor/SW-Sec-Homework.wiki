@@ -6,7 +6,7 @@ A szervert az ASP.NET keretrendszerben implementáltuk C# nyelven. A backend lok
 A szerver magasszintű architekturális felépítését az alábbi ábra szemlélteti.
 
 ![high level class diagram](https://user-images.githubusercontent.com/37120889/100540755-a2c3c700-323f-11eb-8886-c04e149e96ed.png)
-2. ábra: A szerver magasszintű felépítése
+1. ábra: A szerver magasszintű felépítése
 
 ### Controller
 A `Controller` osztályok kiajánlják az API végpontokat, és azokat függvényhívásokban kezelik. A `Controller` osztályok API végpont típus szerint lettek csoportokba sorolva (Admin, User, Caff, Comment). A `DTO` osztályok JSON-ból történő parse-olását is ezek végzik el, illetve válasz esetén a JSON szerializálás is itt történik.
@@ -23,7 +23,7 @@ Az `Entities` rétegben vannak azon osztályok, melyek konkrétan az adatbázisb
 ## API
 ![DTOs](https://user-images.githubusercontent.com/37120889/100540702-27621580-323f-11eb-8b27-dc8596e6da3a.PNG)
 
-3. ábra: Az API adatmodelljei
+2. ábra: Az API adatmodelljei
 
 ### Admin
 Az adminisztrátorok felülete ezen az API ponton keresztül elérhető. Az alábbi műveletek végezhetők el innen:
@@ -123,7 +123,7 @@ A szerveralkalmazás egy MSSQL relációs adatbázist használ a perzisztens ada
 
 ![entities](https://user-images.githubusercontent.com/37120889/100540708-35179b00-323f-11eb-84b0-3aea897258d9.PNG)
 
-4. ábra: Az adatbázis relációs adatmodellje
+3. ábra: Az adatbázis relációs adatmodellje
 
 A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhasználók adatait. Ezáltal olyan előre implementált AaaS (Authentication as a Service) megoldásokat használ, ami például a felhasználói jelszavakat automatikusan titkosított formában tárolja.
 
@@ -140,7 +140,7 @@ A parse függvény a Caff állomány elérési útját várja a bemenetén. Miut
 
 ![cd-caff](https://user-images.githubusercontent.com/37120889/100540723-495b9800-323f-11eb-9212-861ea203228e.PNG)
 
-5. ábra: A Caff Service, Interface és Controller metódusai
+4. ábra: A Caff Service, Interface és Controller metódusai
 
 ## Biztonsági megfontolások
 
@@ -169,7 +169,7 @@ A fejlesztés korai fázisában a Swagger UI-t használtuk leginkább az API ké
 
 ![swagger-test](https://user-images.githubusercontent.com/37120889/100528095-2bf3e300-31d9-11eb-8b51-cfcef85cb6d0.PNG)
 
-6. ábra: Swagger UI tesztelési folyamat
+5. ábra: Swagger UI tesztelési folyamat
 
 ### Postman
 
@@ -177,7 +177,7 @@ A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már
 
 ![postman-test](https://user-images.githubusercontent.com/37120889/100528233-b0933100-31da-11eb-8db3-84470216b3a1.PNG)
 
-7. ábra: Postman tesztelési folyamat
+6. ábra: Postman tesztelési folyamat
 
 ### SonarQube
 
@@ -185,7 +185,7 @@ A SonarQube statikus analízis eszköz segítségével kerestünk a szerveralkal
 
 ![sonar-analysis](https://user-images.githubusercontent.com/37120889/100548758-d407bb80-326e-11eb-9ef8-c63b5c10045b.PNG)
 
-8. ábra: kódanalízis összesítő eredménye
+7. ábra: kódanalízis összesítő eredménye
 
 Az elemzésből az alábbiak rajzolódtak ki:
 * Az összesen 1304 sor kódban 53 duplikált kódsort lett detektálva, ami 2 blokkra vezethető vissza a Controllers/CaffController file-ban. Ezek azon blokkok, melyek a Caff file-ok hibakezelését és az ezzel kapcsolatos loggolást végzik. Ezen blokkok a `GetAllCaff()` és `GetCaffSearch()` metódusokban vannak.
@@ -198,9 +198,9 @@ Az elemzésből az alábbiak rajzolódtak ki:
 
 Biztonsági szempontból vizsgálva az alkalmazást, a SonarQube nem talált az [OWASP Top10](https://owasp.org/www-project-top-ten/) kategóriába tartozó sérülékenységet. A [SANS TOP 25 szoftverhiba](https://www.sans.org/top25-software-errors/) kategóriába eső sérülékenységre utaló jel sem lett feltárva. Egyetlen alacsony prioritású biztonsági jellegű figyelmeztetést kaptunk: ebben az analízis arra hívja fel a figyelmet, hogy a `UserServices` osztályban a `ClaimsIdentity()` példányosításakor a hozzáférés kontrollálása kényes pontja az alkalmazásnak, és a példányosításkor annyira szűkítsük a szükséges engedélyek körét, amennyire csak lehet. Máskülönben a [CVE-2018-12999](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-12999), [CVE-2018-10285](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-10285), [CVE-2017-7455](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-7455) sérülékenységek veszélye állhat fenn. Mivel a kérdéses metódusban (`Login`) a bejelentkező User számára biztosított engedélyek nem kívülről, hanem a szerver adatbázisából jönnek (User-hez rendelt engedélyek), így itt nem találtunk valódi veszélyforrást.
 ![security-hotspot](https://user-images.githubusercontent.com/37120889/100550099-e0444680-3277-11eb-9372-fd702c97a40d.PNG)
-9. ábra: biztonsági gócpont figyelmeztetés
+8. ábra: biztonsági gócpont figyelmeztetés
 
 A teljes kódanalízis statisztikái az alábbi ábrán láthatók:
 
 ![stats](https://user-images.githubusercontent.com/37120889/100550171-5cd72500-3278-11eb-8eb6-65bdd369797a.PNG)
-10. ábra: analízis statisztikák
+9. ábra: analízis statisztikák
