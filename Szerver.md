@@ -41,17 +41,23 @@ _/Admin/{id}_
 
 HTTP Delete. User Id alapján törlése.
 
-### Felhasználó lekérése
+### Felhasználó id alapján keresése
 
-_/Admin/search_
+_/Admin/{id}_
 
-HTTP Post. User név alapján történő keresésére.
+HTTP Get. User Id alapján keresése.
 
 ### Összes felhasználó lekérése
 
 _/Admin/all_
 
 HTTP Get. Az összes felhasználó lekérése.
+
+### Felhasználó keresése név alapján
+
+_/Admin/search_
+
+HTTP Post. User név alapján történő keresésére.
 
 ### Felhasználói engedélyek módosítása
 
