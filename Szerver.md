@@ -4,8 +4,26 @@ A szervert az ASP.NET keretrendszerben implementáltuk C# nyelven. A backend lok
 
 # Adatbázis
 
+* A szerver az AspNetCore.Identity modul felhasználásával tárolja a felhasználók adatait. Ezáltal olyan előre implementált AaaS (Authentication as a Service) megoldást használ, ami a felhasználói jelszavakat automatikusan titkosított formában tárolja.
+
 # Együttműködés a natív komponenssel
 
 # Biztonsági megfontolások
 
+## Cross-site request forgery
+Ezen támadás alapja, hogy egy illetéktelen felhasználó kéréseket küld a webszerver felé egy olyan böngészőből, amiben a szerver alapvetően megbízik. A baj például úgy történhet meg, hogy egy rosszindulatú weboldal meglátogatásakor az a böngészőt ráveszi a kommunikációra a naív szerverrel. Ennek elkerülésére a rendszer JWT token alapú azonosítást használ, és a backend csak akkor szolgál ki bármilyen kérést, ha az adott kéréshez tartozó token azonosítása sikeres. Tehát nem elég kompromittálni a böngészőt, a token is kell, ezért ilyen módon a szerver nem befolyásolható.
+
+## SQL injection
+Az SQL injektálás veszélye általában akkor áll fenn, amikor a felhasználótól valamilyen olyan bemenetet vár a rendszer, ami egy SQL lekérdezésben ellenőrizetlen módon szerepelni fog. Például könnyedén lehet ártalmas kódot injektálni, ha bekérjük a user felhasználónevét/azonosítóját, de az helyette SQL-utasítást ad, ami megváltoztatja az eredeti lekérdezést (például `105; DROP TABLE Suppliers`). Mivel a szerver adateléréseihez nem írunk SQL utasításokat, hanem Linq-t (Language Integrated Query) használunk, ez a támadás nem lehetséges. Linq-ban ugyanis kódból függvényhívások és property-k segítségével gyárthatunk lekérdezéseket, amik viselkedése trükkös paraméternevekkel nem módosítható.
+
 # Tesztelés
+
+A szerveralkalmazást többféle módon teszteltük. 
+
+A fejlesztés korai fázisában a Swagger UI-t használtuk leginkább az API kérések indításához. Ezzel könnyedén tesztelhetőek a különböző API hívások és a rájuk adott válaszok, illetve ez egy jól átlátható interface leírást is biztosít. A Swagger segítségével a legtöbb kérést ki tudtunk próbálni.
+![swagger-test](https://user-images.githubusercontent.com/37120889/100528095-2bf3e300-31d9-11eb-8b51-cfcef85cb6d0.PNG)
+
+* A Swagger mellett a Postman-t használtuk még az API tesztelésére. Ezzel már alaposabb finomhangolás is lehetővé vált, így a be- és kijelentkezés funkciók is kipróbálhatók voltak vele. Ezt az eszközt leginkább a fejlesztés utolsó szakaszában használtuk.
+![postman-test](https://user-images.githubusercontent.com/37120889/100528233-b0933100-31da-11eb-8db3-84470216b3a1.PNG)
+
+
