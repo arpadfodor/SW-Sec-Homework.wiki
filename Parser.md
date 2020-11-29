@@ -3,5 +3,3 @@ A natív parser C nyelven lett megvalósítva. Ez a komponens egy külsőleg beh
 # CAFF kezelés
 
 # Biztonsági megfontolások
-
-# Tesztelés
