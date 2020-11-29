@@ -157,7 +157,7 @@ ADMIN, és API felhasználó engedélyek vannak.
 * Az ADMINISTRATOR felhasználó bármikor módosíthatja a szervert és a felhasználók engedélyeit, valamint a feltöltött file-okat. Ha valaki viselkedése gyanús, az adminisztrátor visszavonhatja az engedélyeit, törölheti, vagy letilthatja azt. Az ADMINISZTRÁTOR új felhasználót is regisztrálhat tetszőleges engedélyekkel.
 * A kliensalkalmazás alapértelmezett felhasználója csak API szerepkörrel rendelkezik. Ez lehetővé teszi az újonnan érkezők számára új fiókjuk regisztrálását. Új felhasználó regisztrálásakor csak API engedélyű usert tud létrehozni.
 
-# Tesztelés
+# Tesztelés & kódellenőrzés
 
 A szerveralkalmazást az alábbi eszközökkel és módokon teszteltük:
 
