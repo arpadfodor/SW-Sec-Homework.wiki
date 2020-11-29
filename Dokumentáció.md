@@ -1,37 +1,22 @@
 Az alábbi dokumentáció a teljes rendszer állományainak leírását tartalmazza alkalmazáskomponensenként (kliens, szerver, parser).
 
-# Implementációs megfontolások
+# Áttekintés
+
+## Felhasznált technológiák
+* Adatbázis: Microsoft SQL Szerver
+* Szerver: ASP.NET Core (C#)
+* Kliens: JavaScript vékonykliens
+* Parser: C nyelven írt külsőleg importálható DLL
+
+## Rendszerarchitektúra
+
+A rendszer kliens-szerver architektúra alapján épül fel. A kliensek böngésző alapú webalkalmazások, a szerver pedig API-t biztosít ezek számára. A feltöltött CAFF állományok a szerveren tárolódnak, a kliensek ide tudnak feltölteni új file-okat, vagy megnézni az eddigieket. A parser a szerveren belül felhasznált, natív komponens. A kommunikáció HTTPS protokollon keresztül történik. Az alábbi ábrán látható a kliens-szerver architektúra egyszerűsített ábrája.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Architektura.png)
+
+## Éles környezetben kiadás
 * Egy éles környezetben a szerveren a Caff állományok és képek tárolása semmiképpen sem ömlesztve, egy mappában a projekt könyvtárában lenne megvalósítva. Jelen alkalmazásban a munkánk megkönnyítése érdekében csináltuk így a feladatot. Egy éles deploy esetén külön telepítve lenne az alkalmazás, ekkor külön ki kellene ezeket az állományokat szervezni (például egy különálló, médiatartalmat kiszolgáló szerverre). Mivel ilyen eszköz jelenleg nem áll rendelkezésünkre, ezért ezt a megoldást választottuk.
 * HTTPS kommunikáció esetében éles környezetben nem a self-signed certificate használata lenne a megfelelő megoldás, hanem egy megbízható CA (Certificate Authority) által hitelesítetté. Bizonyos host környezetek (például a Heroku) biztosítanak Certificate Management szolgáltatásokat. Amennyiben ebben a környezetben élesben futtatás mellett döntenénk, a [Heroku SSL](https://devcenter.heroku.com/articles/ssl) konfigurálása után megfelelően hitelesített certificate használatára is lehetőség lenne.
-
-
-# Kliens
-A kliensalkalmazás elkészítéséhez JavaScript alapú, böngészőben futó vékonykliens készült. Az front-end alapvető felépítése egy többrétegű architektúrát követ. Az API kommunikáció a szerver dokumentációban bemutatott JSON objektumokkal történik, az egyes kliensek azonosítása token alapú.
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Client.png)
-1. ábra: a kliensalkalmazás felépítése
-
-## API kommunikáció
-
-A webalkalmazás funkciók regisztráció és bejelentkezés után érhetőek el. A regisztráció során a rendszer ellenőrzi, hogy a felhasználónév elérhető-e, valamint hogy a jelszó megfelel-e a minimum követelményeknek. 
-
-A sikeres bejelentkezést a szerver egy JWT token válasszal jelzi a front-end felé. Ezt a kliens eltárolja, és a későbbi kérések során ezzel azonosítja magát.
-
-## Biztonsági megfontolások
-
-Néhány funkció (például CAFF file-ok módosítása, felhasználó törlése) csak adminisztrátorok számára látható.
-
-A JWT token alapú azonosítás előnye, hogy a szerver így anélkül tudja authentikálni a felhasználót, hogy kérésenként a jelszó/felhasználónév a hálózaton átküldésre kerülne, illetve hogy hívásonként az adatbázisban tárolt sensitive adatok kiolvasására szükség lenne. Ezzel csökken a felhasználónév/jelszó kompromittálódásának lehetősége.
-
-## Tesztelés
-
-A kliens teszteléséhez az OWASP ZAP szoftverét használtuk, mely egy kényelmes felületet és automatikus tesztelést biztosít a rendszer publikus címén keresztül. A program 157208 kérést indított futása során.
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap2.PNG)
-
-Ezek közben 5 figyelmeztetést adott, melyek közül egyik sem jelent jelentős veszélyt és a rendszer telepítésekor helyes beállításokkal elkerülhetőek a ZAP által jelzett támadások.
-
-![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap1.PNG)
 
 
 # Szerver
@@ -240,6 +225,35 @@ A teljes kódanalízis statisztikái az alábbi ábrán láthatók:
 
 ![stats](https://user-images.githubusercontent.com/37120889/100550171-5cd72500-3278-11eb-8eb6-65bdd369797a.PNG)
 9. ábra: analízis statisztikák
+
+
+# Kliens
+A kliensalkalmazás elkészítéséhez JavaScript alapú, böngészőben futó vékonykliens készült. Az front-end alapvető felépítése egy többrétegű architektúrát követ. Az API kommunikáció a szervernél már ismertetett JSON objektumokkal történik, az egyes kliensek azonosítása token alapú.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/Design-Client.png)
+1. ábra: a kliensalkalmazás felépítése
+
+## API kommunikáció
+
+A webalkalmazás funkciók regisztráció és bejelentkezés után érhetőek el. A regisztráció során a rendszer ellenőrzi, hogy a felhasználónév elérhető-e, valamint hogy a jelszó megfelel-e a minimum követelményeknek. 
+
+A sikeres bejelentkezést a szerver egy JWT token válasszal jelzi a front-end felé. Ezt a kliens eltárolja, és a későbbi kérések során ezzel azonosítja magát.
+
+## Biztonsági megfontolások
+
+Néhány funkció (például CAFF file-ok módosítása, felhasználó törlése) csak adminisztrátorok számára látható.
+
+A JWT token alapú azonosítás előnye, hogy a szerver így anélkül tudja authentikálni a felhasználót, hogy kérésenként a jelszó/felhasználónév a hálózaton átküldésre kerülne, illetve hogy hívásonként az adatbázisban tárolt sensitive adatok kiolvasására szükség lenne. Ezzel csökken a felhasználónév/jelszó kompromittálódásának lehetősége.
+
+## Tesztelés
+
+A kliens teszteléséhez az OWASP ZAP szoftverét használtuk, mely egy kényelmes felületet és automatikus tesztelést biztosít a rendszer publikus címén keresztül. A program 157208 kérést indított futása során.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap2.PNG)
+
+Ezek közben 5 figyelmeztetést adott, melyek közül egyik sem jelent jelentős veszélyt és a rendszer telepítésekor helyes beállításokkal elkerülhetőek a ZAP által jelzett támadások.
+
+![](https://github.com/arpadfodor/SW-Sec-Homework/blob/main/Images/zap1.PNG)
 
 
 # Parser
